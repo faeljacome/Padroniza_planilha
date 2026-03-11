@@ -1296,6 +1296,14 @@
   ],
   "logs": [
     {
+      "id": 43,
+      "action": "LOGIN",
+      "entity": "AUTH",
+      "message": "Login realizado por admin.",
+      "user": "admin",
+      "createdAt": "2026-03-11T12:57:48.786Z"
+    },
+    {
       "id": 42,
       "action": "EXPORTAR",
       "entity": "RECORDS",
