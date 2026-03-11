@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Programa Planilhas</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="login-screen" class="screen">
+      <div class="card login-card">
+        <h1>Programa Planilhas</h1>
+        <p class="subtle">Acesse com seu cadastro</p>
+        <form id="login-form">
+          <label for="login-username">Usuario</label>
+          <input id="login-username" name="username" autocomplete="username" required />
+
+          <label for="login-password">Senha</label>
+          <input
+            id="login-password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            required
+          />
+
+          <button type="submit" class="btn btn-primary">Entrar</button>
+        </form>
+        <p class="hint">Usuario inicial: <b>admin</b> | Senha: <b>admin123</b></p>
+      </div>
+    </div>
+
+    <div id="app-screen" class="screen hidden">
+      <header class="topbar">
+        <div>
+          <h2>DADOS DIOR</h2>
+          <p class="subtle">Padronização de Dados</p>
+        </div>
+        <div class="topbar-actions">
+          <span id="current-user"></span>
+          <button id="logout-btn" class="btn">Sair</button>
+        </div>
+      </header>
+
+      <nav class="tabs">
+        <button class="tab active" data-tab="tab-planilha">Dados</button>
+        <button class="tab" data-tab="tab-logs">Registro de Atividades</button>
+        <button class="tab" data-tab="tab-config">Usu&aacute;rios</button>
+      </nav>
+
+      <main>
+        <section id="tab-planilha" class="tab-panel active">
+          <div class="toolbar">
+            <button id="new-record-btn" class="btn btn-primary">Nova Linha</button>
+            <span class="subtle subtle-inline">Clique duas vezes em uma linha para editar.</span>
+            <div class="search-controls">
+              <div class="toolbar-field search-column-field">
+                <label for="search-column">Filtrar por coluna</label>
+                <select id="search-column" aria-label="Filtrar por coluna" title="Filtrar por coluna"></select>
+              </div>
+              <div class="toolbar-field search-value-field">
+                <label for="search-text">Valor da busca</label>
+                <input
+                  id="search-text"
+                  type="text"
+                  placeholder="Buscar valor na linha..."
+                  aria-label="Buscar valor"
+                  title="Buscar valor na linha"
+                />
+              </div>
+              <button id="clear-search-btn" class="btn" type="button">Limpar</button>
+            </div>
+            <div id="column-combobox" class="column-combobox toolbar-field">
+              <label for="column-selector-btn">Colunas visiveis</label>
+              <button id="column-selector-btn" class="btn" type="button" title="Selecionar colunas visiveis">
+                Colunas: Todas
+              </button>
+              <div id="column-selector-panel" class="column-selector-panel hidden">
+                <label class="column-option">
+                  <input id="column-selector-all" type="checkbox" checked />
+                  <span>Todas</span>
+                </label>
+                <div id="column-selector-options" class="column-selector-options"></div>
+              </div>
+            </div>
+            <button
+              id="export-xlsm-btn"
+              class="btn-subtle-icon"
+              title="Exportar XLSM"
+              aria-label="Exportar XLSM"
+            >
+              <span class="icon-char">#</span>
+              <span class="icon-label">XLSM</span>
+            </button>
+          </div>
+
+          <div class="card table-card">
+            <h3>Linhas</h3>
+            <div id="records-top-scroll" class="table-scroll-top hidden" aria-hidden="true">
+              <div id="records-top-spacer"></div>
+            </div>
+            <div id="records-table-scroll" class="table-scroll">
+              <table id="records-table">
+                <thead>
+                  <tr id="records-header-row"></tr>
+                </thead>
+                <tbody id="records-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="tab-config" class="tab-panel">
+          <div class="toolbar">
+            <label class="btn" for="import-json-input">Importar JSON</label>
+            <input id="import-json-input" type="file" accept=".json,application/json" hidden />
+            <span class="subtle subtle-inline">Importacao de registros da planilha em JSON.</span>
+          </div>
+
+          <div class="layout-grid">
+            <div class="card form-card">
+              <h3 id="user-form-title">Novo Cadastro</h3>
+              <form id="user-form">
+                <input id="user-id" type="hidden" />
+
+                <label for="user-username">Usuario</label>
+                <input id="user-username" required />
+
+                <label for="user-name">Nome</label>
+                <input id="user-name" required />
+
+                <label for="user-role">Perfil</label>
+                <select id="user-role">
+                  <option value="admin">admin</option>
+                  <option value="usuario">usuario</option>
+                </select>
+
+                <label for="user-password">Senha</label>
+                <input id="user-password" type="password" placeholder="Informe para criar/alterar" />
+
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary">Salvar Cadastro</button>
+                  <button id="clear-user-btn" type="button" class="btn">Limpar</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card table-card">
+              <h3>Cadastros de Usuarios</h3>
+              <div class="table-scroll">
+                <table id="users-table">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Usuario</th>
+                      <th>Nome</th>
+                      <th>Perfil</th>
+                      <th>Criado em</th>
+                      <th>Acoes</th>
+                    </tr>
+                  </thead>
+                  <tbody id="users-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="tab-logs" class="tab-panel">
+          <div class="card table-card">
+            <div class="toolbar">
+              <h3>Logs de Acoes CRUD</h3>
+              <button id="refresh-logs-btn" class="btn">Atualizar Logs</button>
+            </div>
+            <div class="table-scroll">
+              <table id="logs-table">
+                <thead>
+                  <tr>
+                    <th>Data/Hora</th>
+                    <th>Usuario</th>
+                    <th>Acao</th>
+                    <th>Entidade</th>
+                    <th>Descricao</th>
+                  </tr>
+                </thead>
+                <tbody id="logs-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <div id="record-modal" class="modal hidden" role="dialog" aria-modal="true">
+        <div class="modal-card card">
+          <div class="modal-header">
+            <h3 id="record-form-title">Nova Linha</h3>
+            <button id="close-record-modal-btn" class="modal-close" type="button" aria-label="Fechar">
+              x
+            </button>
+          </div>
+          <form id="record-form">
+            <input id="record-id" type="hidden" />
+
+            <label for="codigo-mascara">Codigo Integrado (000.000.000-00)</label>
+            <input id="codigo-mascara" maxlength="14" placeholder="000.000.000-00" required />
+
+            <label for="coluna05">Categoria Atlas (Combobox)</label>
+            <select id="coluna05" required>
+              <option value="Valor A">Valor A</option>
+              <option value="Valor B">Valor B</option>
+              <option value="Valor C">Valor C</option>
+              <option value="Valor D">Valor D</option>
+            </select>
+
+            <div id="extra-fields" class="fields-grid"></div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Salvar</button>
+              <button id="delete-record-btn" type="button" class="btn btn-danger" disabled>
+                Excluir
+              </button>
+              <button id="clear-record-btn" type="button" class="btn">Limpar</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

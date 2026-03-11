@@ -1,0 +1,42 @@
+{
+  "records": [
+    {
+      "codigoMascara": "010.120.130-14",
+      "coluna05": "Valor A",
+      "coluna06": "Cliente Alfa",
+      "coluna07": "Centro",
+      "coluna08": "SP",
+      "coluna09": "Ativo",
+      "coluna10": "Fictício 10",
+      "coluna11": "Fictício 11",
+      "coluna12": "Fictício 12",
+      "coluna13": "Fictício 13",
+      "coluna14": "Fictício 14",
+      "coluna15": "Fictício 15",
+      "coluna16": "Fictício 16",
+      "coluna17": "Fictício 17",
+      "coluna18": "Fictício 18",
+      "coluna19": "Fictício 19",
+      "coluna20": "Fictício 20"
+    },
+    {
+      "codigoMascara": "020.220.230-24",
+      "coluna05": "Valor C",
+      "coluna06": "Cliente Beta",
+      "coluna07": "Sul",
+      "coluna08": "RS",
+      "coluna09": "Em revisão",
+      "coluna10": "Outro 10",
+      "coluna11": "Outro 11",
+      "coluna12": "Outro 12",
+      "coluna13": "Outro 13",
+      "coluna14": "Outro 14",
+      "coluna15": "Outro 15",
+      "coluna16": "Outro 16",
+      "coluna17": "Outro 17",
+      "coluna18": "Outro 18",
+      "coluna19": "Outro 19",
+      "coluna20": "Outro 20"
+    }
+  ]
+}

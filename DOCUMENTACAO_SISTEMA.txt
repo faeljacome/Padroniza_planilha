@@ -1,0 +1,319 @@
+DOCUMENTACAO DO SISTEMA
+Programa Planilhas
+
+1. VISAO GERAL
+
+O sistema "Programa Planilhas" e uma aplicacao web em Node.js para gerenciamento
+de registros em formato de planilha, com autenticacao, cadastro de usuarios,
+CRUD de linhas, importacao de JSON, exportacao para XLSM e registro de logs.
+
+O projeto possui:
+- Backend em Node.js com Express
+- Frontend em HTML, CSS e JavaScript puro
+- Persistencia local em arquivo JSON
+- Importacao de dados por arquivo
+- Exportacao de planilha em formato XLSM
+
+
+2. OBJETIVO DO SISTEMA
+
+Centralizar o cadastro e a manutencao de dados em uma interface web simples,
+permitindo:
+- login de usuarios
+- controle basico de perfis
+- criacao, edicao e exclusao de registros
+- busca e filtragem de registros
+- selecao de colunas visiveis
+- acompanhamento de acoes por logs
+
+
+3. TECNOLOGIAS UTILIZADAS
+
+- Node.js
+- Express
+- Multer
+- XLSX
+- HTML5
+- CSS3
+- JavaScript
+
+Dependencias declaradas no projeto:
+- express
+- multer
+- xlsx
+
+
+4. ESTRUTURA PRINCIPAL
+
+Arquivos principais:
+- server.js
+  Responsavel pelo backend, API, autenticacao, persistencia e exportacao.
+
+- public/index.html
+  Estrutura da interface do sistema.
+
+- public/app.js
+  Logica do frontend: login, CRUD, filtros, renderizacao, importacao e exportacao.
+
+- public/styles.css
+  Estilos visuais da aplicacao.
+
+- data/db.json
+  Banco de dados local em JSON.
+
+- exemplo_importacao.json
+  Arquivo de exemplo para importacao de registros.
+
+- iniciar_programa.bat
+  Script de inicializacao para ambiente Windows.
+
+
+5. COMO EXECUTAR
+
+Opcao 1:
+- Executar o arquivo iniciar_programa.bat
+
+Opcao 2:
+1. Abrir terminal na pasta do projeto
+2. Executar:
+   npm install
+   npm start
+
+Endereco padrao:
+- http://localhost:3000
+
+Se a porta 3000 estiver ocupada:
+- set PORT=3210 && npm start
+
+
+6. ACESSO INICIAL
+
+Credencial padrao:
+- Usuario: admin
+- Senha: admin123
+
+Observacao:
+- O sistema tambem possui usuarios gravados no arquivo data/db.json.
+
+
+7. FUNCIONALIDADES PRINCIPAIS
+
+7.1. Login
+- Autenticacao por usuario e senha
+- Geracao de token de sessao em memoria
+- Protecao das rotas da API
+
+7.2. Gestao de registros
+- Criar nova linha
+- Editar linha existente
+- Excluir linha
+- Listar registros
+- Pesquisar em qualquer coluna ou em coluna especifica
+- Selecionar colunas visiveis na tabela
+
+7.3. Campo Codigo Integrado
+- As colunas C01 a C04 sao tratadas como um unico campo visual
+- O formato atual e CPF:
+  000.000.000-00
+- Internamente, o sistema continua separando esse valor em:
+  coluna01
+  coluna02
+  coluna03
+  coluna04
+
+7.4. Importacao de JSON
+- Permite importar registros por arquivo JSON
+- O arquivo de exemplo e:
+  exemplo_importacao.json
+
+7.5. Exportacao XLSM
+- Gera um arquivo planilha.xlsm com os registros atuais
+
+7.6. Usuarios
+- Cadastrar usuarios
+- Editar usuarios
+- Excluir usuarios
+- Definir perfil:
+  admin
+  usuario
+
+7.7. Logs
+- Registro de acoes de login, CRUD e operacoes relevantes
+- Exibicao em aba dedicada
+
+
+8. ESTRUTURA DOS DADOS
+
+O banco local fica em:
+- data/db.json
+
+Estrutura principal:
+- users
+- records
+- logs
+
+8.1. Users
+Campos usuais:
+- id
+- username
+- password
+- name
+- role
+- createdAt
+
+8.2. Records
+Campos usuais:
+- id
+- coluna01
+- coluna02
+- coluna03
+- coluna04
+- coluna05 ate coluna20
+- createdAt
+- updatedAt
+
+8.3. Logs
+Campos usuais:
+- id
+- action
+- entity
+- message
+- user
+- createdAt
+
+
+9. REGRAS DE NEGOCIO IMPORTANTES
+
+9.1. Codigo Integrado
+- O valor precisa formar 11 digitos
+- O formato aceito e:
+  000.000.000-00
+- Registros antigos com 10 digitos sao migrados automaticamente para 11
+  digitos com zero a esquerda
+
+9.2. Coluna 05
+- A coluna05 aceita apenas os valores:
+  Valor A
+  Valor B
+  Valor C
+  Valor D
+
+9.3. Logs
+- O sistema limita o historico a 2000 registros
+
+
+10. TELAS DO SISTEMA
+
+10.1. Tela de login
+- Entrada de usuario
+- Entrada de senha
+
+10.2. Aba Dados
+- Listagem de linhas
+- Filtro por coluna
+- Busca por texto
+- Controle de colunas visiveis
+- Botao para nova linha
+- Exportacao XLSM
+
+10.3. Modal de registro
+- Campo Codigo Integrado
+- Campo coluna05 em formato combobox
+- Campos adicionais de coluna06 a coluna20
+
+10.4. Aba Usuarios
+- Cadastro e manutencao de usuarios
+- Importacao JSON
+
+10.5. Aba Registro de Atividades
+- Exibicao dos logs de operacao
+
+
+11. ROTAS PRINCIPAIS DA API
+
+Saude:
+- GET /api/health
+
+Autenticacao:
+- POST /api/auth/login
+- POST /api/auth/logout
+
+Usuarios:
+- GET /api/users
+- POST /api/users
+- PUT /api/users/:id
+- DELETE /api/users/:id
+
+Registros:
+- GET /api/records
+- POST /api/records
+- PUT /api/records/:id
+- DELETE /api/records/:id
+- POST /api/records/import
+- GET /api/records/export/xlsm
+
+Logs:
+- GET /api/logs
+
+
+12. IMPORTACAO DE JSON
+
+Formato esperado:
+- objeto com propriedade "records"
+- cada item deve conter pelo menos o campo:
+  codigoMascara
+
+Exemplo de formato:
+{
+  "records": [
+    {
+      "codigoMascara": "010.120.130-14",
+      "coluna05": "Valor A"
+    }
+  ]
+}
+
+Observacoes:
+- o sistema normaliza o Codigo Integrado para as colunas 01 a 04
+- os campos ausentes sao preenchidos conforme regras internas
+
+
+13. EXPORTACAO XLSM
+
+O sistema disponibiliza exportacao dos registros em arquivo XLSM.
+Nome padrao do arquivo gerado:
+- planilha.xlsm
+
+
+14. SEGURANCA E LIMITACOES
+
+- As sessoes ficam em memoria; ao reiniciar o servidor, os tokens sao perdidos
+- O banco de dados e um arquivo JSON local, sem uso de banco relacional
+- As senhas estao armazenadas sem criptografia em data/db.json
+- O sistema e adequado para uso interno/controlado, nao para ambiente publico
+  sem endurecimento de seguranca
+
+
+15. OBSERVACOES DE MANUTENCAO
+
+- Sempre fazer backup de data/db.json antes de alteracoes estruturais
+- Ao mudar validacoes do Codigo Integrado, alinhar frontend e backend
+- Reiniciar o servidor apos alteracoes em server.js
+- Validar importacoes usando exemplo_importacao.json
+
+
+16. RESUMO OPERACIONAL
+
+Fluxo tipico:
+1. Iniciar o sistema
+2. Fazer login
+3. Cadastrar ou editar registros na aba Dados
+4. Importar JSON se necessario
+5. Exportar XLSM quando preciso
+6. Consultar logs para auditoria basica
+
+
+17. ARQUIVO GERADO
+
+Esta documentacao foi criada para servir como referencia funcional e tecnica
+basica do sistema.
